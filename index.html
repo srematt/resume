@@ -1612,6 +1612,370 @@
         border-color: var(--accent2-ink);
       }
 
+      /* ---- AI Engineering & Implementation Services Modal ---- */
+      .svc-trigger {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 24px;
+        padding: 2px 9px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--accent-ink);
+        background: var(--surface);
+        color: var(--accent-ink);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background var(--dur) var(--ease),
+          color var(--dur) var(--ease),
+          transform var(--dur) var(--ease);
+      }
+      .svc-trigger:hover {
+        background: var(--accent-ink);
+        color: var(--bg);
+        transform: translateY(-1px);
+      }
+      .svc-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent2-ink);
+        flex-shrink: 0;
+        animation: svcPulse 2.2s ease-in-out infinite;
+      }
+      .svc-trigger:hover .svc-dot {
+        background: var(--bg);
+      }
+      @keyframes svcPulse {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: scale(0.88);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+      }
+
+      dialog.svc-modal {
+        width: min(740px, calc(100vw - 28px));
+        max-width: none;
+        max-height: min(92dvh, 820px);
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--accent-ink);
+        border-radius: var(--radius-lg);
+        background: var(--panel);
+        color: var(--fg);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+        overflow: hidden;
+        opacity: 0;
+        transition-property: opacity, transform, display, overlay;
+        transition-duration: 220ms;
+        transition-timing-function: var(--ease);
+        transition-behavior: allow-discrete;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        dialog.svc-modal {
+          transform: translateY(10px) scale(0.97);
+        }
+      }
+      dialog.svc-modal:modal {
+        overscroll-behavior: contain;
+      }
+      dialog.svc-modal[open] {
+        display: flex;
+        flex-direction: column;
+        opacity: 1;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        dialog.svc-modal[open] {
+          transform: translateY(0) scale(1);
+        }
+      }
+      @starting-style {
+        dialog.svc-modal[open] {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        @starting-style {
+          dialog.svc-modal[open] {
+            transform: translateY(10px) scale(0.97);
+          }
+        }
+      }
+      dialog.svc-modal::backdrop {
+        overflow: hidden;
+        overscroll-behavior: contain;
+        background-color: rgba(8, 8, 12, 0);
+        backdrop-filter: blur(0px);
+        transition-property:
+          background-color, backdrop-filter, display, overlay;
+        transition-duration: 220ms;
+        transition-timing-function: var(--ease);
+        transition-behavior: allow-discrete;
+      }
+      dialog.svc-modal[open]::backdrop {
+        background-color: rgba(8, 8, 12, 0.72);
+        backdrop-filter: blur(4px);
+      }
+      html[data-theme="light"] dialog.svc-modal[open]::backdrop {
+        background-color: rgba(17, 19, 24, 0.48);
+      }
+      @starting-style {
+        dialog.svc-modal[open]::backdrop {
+          background-color: rgba(8, 8, 12, 0);
+          backdrop-filter: blur(0px);
+        }
+      }
+      .svc-accent-bar {
+        height: 4px;
+        flex-shrink: 0;
+        background: var(--grad);
+      }
+      .svc-head {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px clamp(16px, 3vw, 24px);
+        border-bottom: 1px solid var(--border);
+        background: var(--panel);
+        font-family: var(--mono);
+      }
+      .svc-scroll {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 16px clamp(16px, 3vw, 24px) 18px;
+      }
+      .svc-kicker-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+      }
+      .svc-kicker {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .svc-kicker .p {
+        color: var(--accent-ink);
+      }
+      .svc-kicker .c {
+        color: var(--fg);
+      }
+      .svc-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--accent2-ink);
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 2px 7px;
+      }
+      .svc-close-form {
+        margin: 0;
+        flex-shrink: 0;
+      }
+      .svc-title {
+        margin: 0 0 5px;
+        font-family: var(--mono);
+        font-size: clamp(18px, 2.6vw, 22px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--fg);
+      }
+      .svc-sub {
+        margin: 0 0 14px;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .svc-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .svc-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 11px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .svc-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 10px;
+        font-family: var(--mono);
+      }
+      .svc-card-title {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--fg);
+      }
+      .svc-card-num {
+        color: var(--accent-ink);
+        margin-right: 4px;
+      }
+      .svc-card-badge {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--accent2-ink);
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 1px 6px;
+      }
+      .svc-card-desc {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.48;
+        color: var(--muted);
+      }
+      .svc-card-desc strong {
+        color: var(--fg);
+        font-weight: 600;
+      }
+      .svc-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 2px;
+      }
+      .svc-chip {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--accent-ink);
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 1px 7px;
+      }
+      .svc-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+        padding: 12px 0 13px;
+        border-top: 1px dashed var(--border);
+      }
+      .svc-btn-primary,
+      .svc-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 34px;
+        padding: 6px 13px;
+        border-radius: var(--radius-sm);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform var(--dur) var(--ease),
+          opacity var(--dur) var(--ease),
+          border-color var(--dur) var(--ease);
+      }
+      .svc-btn-primary {
+        background: var(--accent-ink);
+        color: var(--bg);
+        border: 1px solid var(--accent-ink);
+      }
+      .svc-btn-primary:hover {
+        color: var(--bg);
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
+      .svc-btn-secondary {
+        background: var(--surface);
+        color: var(--fg);
+        border: 1px solid var(--border);
+      }
+      .svc-btn-secondary:hover {
+        color: var(--accent-ink);
+        border-color: var(--accent-ink);
+        text-decoration: none;
+      }
+      .svc-dismiss-bar {
+        margin: 0;
+        padding-top: 11px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        font-family: var(--mono);
+      }
+      .svc-hint {
+        font-size: 11px;
+        color: var(--dim);
+      }
+      .svc-dismiss-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+      }
+      .svc-btn-muted,
+      .svc-btn-ghost {
+        appearance: none;
+        min-height: 32px;
+        padding: 5px 11px;
+        border-radius: var(--radius-sm);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          border-color var(--dur) var(--ease),
+          color var(--dur) var(--ease),
+          background var(--dur) var(--ease);
+      }
+      .svc-btn-muted {
+        background: transparent;
+        color: var(--muted);
+        border: 1px dashed var(--border);
+      }
+      .svc-btn-muted:hover {
+        color: var(--fg);
+        border-color: var(--accent2-ink);
+        background: var(--surface);
+      }
+      .svc-btn-ghost {
+        background: var(--surface);
+        color: var(--fg);
+        border: 1px solid var(--border);
+        font-weight: 600;
+      }
+      .svc-btn-ghost:hover {
+        color: var(--accent-ink);
+        border-color: var(--accent-ink);
+      }
+
       @media (max-width: 680px) {
         .hero-banner {
           aspect-ratio: auto;
@@ -1635,6 +1999,18 @@
         }
         .kbd-tag {
           display: none;
+        }
+        .svc-cta-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .svc-dismiss-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .svc-dismiss-actions {
+          margin-left: 0;
+          justify-content: flex-end;
         }
       }
 
@@ -1679,6 +2055,10 @@
         .egg-popover,
         .kbd-popover,
         .role-popup,
+        .svc-modal,
+        .svc-trigger,
+        .svc-trigger-dot,
+        .svc-side-item,
         .extra-toggle,
         .demo-btn,
         .demo-wrap,
@@ -2229,6 +2609,16 @@
                 height="15"
               />Charlotte, NC</span
             >
+            <span class="c-dot svc-trigger-dot" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="svc-trigger"
+              data-svc-open
+              aria-haspopup="dialog"
+              aria-controls="ai-services-modal"
+            >
+              <span class="svc-dot" aria-hidden="true"></span>AI Services
+            </button>
           </div>
           <div class="contact-eq">
             <span class="c-loc"
@@ -3067,6 +3457,17 @@
                   />Charlotte, NC</span
                 >
               </li>
+              <li class="svc-side-item">
+                <button
+                  type="button"
+                  class="svc-trigger"
+                  data-svc-open
+                  aria-haspopup="dialog"
+                  aria-controls="ai-services-modal"
+                >
+                  <span class="svc-dot" aria-hidden="true"></span>AI Services
+                </button>
+              </li>
             </ul>
             <div class="side-eq">
               <span class="c-loc"
@@ -3408,6 +3809,162 @@
       <ul class="bullets" id="role-m-bullets"></ul>
       <div class="meta-line" id="role-m-stack"></div>
     </aside>
+
+    <!-- AI Engineering & Implementation Services Modal -->
+    <dialog
+      class="svc-modal"
+      id="ai-services-modal"
+      closedby="any"
+      aria-labelledby="svc-modal-title"
+      aria-describedby="svc-modal-sub"
+    >
+      <div class="svc-accent-bar" aria-hidden="true"></div>
+      <div class="svc-head">
+        <div class="svc-kicker-wrap">
+          <span class="svc-kicker"
+            ><span class="p">$</span> <span class="c">./secunit</span> --offer
+            ai-engineering</span
+          >
+          <span class="svc-status"
+            ><span class="svc-dot" aria-hidden="true"></span>Available for
+            Engagements</span
+          >
+        </div>
+        <form method="dialog" class="svc-close-form">
+          <button
+            type="submit"
+            value="close"
+            class="egg-close"
+            aria-label="Close AI Engineering services modal"
+            autofocus
+          >
+            ×
+          </button>
+        </form>
+      </div>
+      <div class="svc-scroll">
+        <h1 class="svc-title" id="svc-modal-title">
+          AI Engineering &amp; Implementation Services
+        </h1>
+        <p class="svc-sub" id="svc-modal-sub">
+          Hands-on architecture, enablement, and production rollout from a
+          Principal SRE &amp; CISSP—turning scattered AI experimentation into a
+          governed, high-velocity engineering platform.
+        </p>
+
+        <div class="svc-grid">
+          <section class="svc-card" aria-labelledby="svc-card-1">
+            <div class="svc-card-head">
+              <h2 class="svc-card-title" id="svc-card-1">
+                <span class="svc-card-num">01 //</span>AI Enablement &amp;
+                Production Rollout
+              </h2>
+              <span class="svc-card-badge">Strategy → Production</span>
+            </div>
+            <p class="svc-card-desc">
+              Practical org enablement, security-first AI architecture, and
+              production deployment across cloud, in-VPC, on-prem, or air-gapped
+              environments—built with SRE reliability guardrails from day one.
+            </p>
+            <div class="svc-chips">
+              <span class="svc-chip">Team Enablement</span>
+              <span class="svc-chip">Security &amp; Compliance</span>
+              <span class="svc-chip">VPC / On-Prem / Air-Gapped</span>
+              <span class="svc-chip">Production Hardening</span>
+            </div>
+          </section>
+
+          <section class="svc-card" aria-labelledby="svc-card-2">
+            <div class="svc-card-head">
+              <h2 class="svc-card-title" id="svc-card-2">
+                <span class="svc-card-num">02 //</span>Centralized LLM, Skill,
+                Agent &amp; Usage Control Plane
+              </h2>
+              <span class="svc-card-badge">Bifrost-Powered</span>
+            </div>
+            <p class="svc-card-desc">
+              Stand up and operationalize a unified AI gateway
+              (<strong>Bifrost</strong>): one API across providers &amp; models,
+              centralized <strong>MCP tools, skills &amp; agent routing</strong>,
+              virtual keys, hierarchical team budgets, semantic caching,
+              automatic failover, and OpenTelemetry cost &amp; usage tracking to
+              close shadow-AI gaps.
+            </p>
+            <div class="svc-chips">
+              <span class="svc-chip">Bifrost Gateway</span>
+              <span class="svc-chip">LLM · MCP · Agent Routing</span>
+              <span class="svc-chip">Virtual Keys &amp; Budgets</span>
+              <span class="svc-chip">Usage &amp; Cost Telemetry</span>
+            </div>
+          </section>
+
+          <section class="svc-card" aria-labelledby="svc-card-3">
+            <div class="svc-card-head">
+              <h2 class="svc-card-title" id="svc-card-3">
+                <span class="svc-card-num">03 //</span>Dev Engineering
+                Improvements &amp; Harness Alignment
+              </h2>
+              <span class="svc-card-badge">Multi-Agent DevEx</span>
+            </div>
+            <p class="svc-card-desc">
+              Bridge the gap across real engineering teams where developers have
+              <strong>different skill levels</strong> and run
+              <strong>different coding agents and harnesses</strong> (Claude
+              Code, Codex, Cursor, custom CLI/IDE loops)—unifying shared skills,
+              repo conventions, evals, and safe workflows without forcing
+              single-tool lock-in.
+            </p>
+            <div class="svc-chips">
+              <span class="svc-chip">Shared Skills &amp; Rules</span>
+              <span class="svc-chip">Multi-Harness Workflows</span>
+              <span class="svc-chip">Mixed-Skill Enablement</span>
+              <span class="svc-chip">CI / Review Guardrails</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="svc-cta-row">
+          <a
+            class="svc-btn-primary"
+            href="https://calendar.proton.me/bookings#56ol5O7F5ohweF0c3F_Ggfrg6NcUnUvWIMvfutfiZW4="
+            target="_blank"
+            rel="noopener noreferrer"
+            >Book a Discovery Call ↗</a
+          >
+          <a
+            class="svc-btn-secondary"
+            href="mailto:matt@secunit.io?subject=AI%20Engineering%20%26%20Implementation%20Services"
+            >Email matt@secunit.io</a
+          >
+          <a
+            class="svc-btn-secondary"
+            href="https://secunit.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            >secunit.io ↗</a
+          >
+        </div>
+
+        <form method="dialog" class="svc-dismiss-bar">
+          <span class="svc-hint"
+            >Reopen anytime via &ldquo;AI Services&rdquo; in header.</span
+          >
+          <div class="svc-dismiss-actions">
+            <button
+              type="submit"
+              value="dont-show"
+              class="svc-btn-muted"
+              id="svc-dont-show"
+            >
+              Dismiss &amp; don&apos;t show again
+            </button>
+            <button type="submit" value="close" class="svc-btn-ghost">
+              Continue to Resume
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
 
     <script>
       (function () {
@@ -3905,7 +4462,68 @@
           });
         });
 
+        var svcModal = document.getElementById("ai-services-modal"),
+          SVC_DISMISS_KEY = "secunit_ai_modal_dismissed";
+        function isSvcDismissed() {
+          try {
+            return localStorage.getItem(SVC_DISMISS_KEY) === "1";
+          } catch (_) {
+            return false;
+          }
+        }
+        function openSvcModal() {
+          if (!svcModal || svcModal.open || !svcModal.showModal) return;
+          if (rolePopup && !rolePopup.hidden) closeRolePopup(false);
+          if (egg && !egg.hidden) {
+            eggPinned = false;
+            setEggVisible(false, false);
+          }
+          if (kbdPop && !kbdPop.hidden) setKbdOpen(false);
+          svcModal.showModal();
+        }
+        if (svcModal) {
+          svcModal.addEventListener("close", function () {
+            if (svcModal.returnValue === "dont-show") {
+              save(SVC_DISMISS_KEY, "1");
+            }
+            svcModal.returnValue = "";
+          });
+          if (!("closedBy" in HTMLDialogElement.prototype)) {
+            var svcOutside = function (e) {
+              var r = svcModal.getBoundingClientRect();
+              return (
+                e.clientX < r.left ||
+                e.clientX > r.right ||
+                e.clientY < r.top ||
+                e.clientY > r.bottom
+              );
+            };
+            var svcPressedOutside = false;
+            svcModal.addEventListener("pointerdown", function (e) {
+              svcPressedOutside = svcOutside(e);
+            });
+            svcModal.addEventListener("pointerup", function (e) {
+              if (svcPressedOutside && svcOutside(e)) svcModal.close();
+            });
+          }
+          document
+            .querySelectorAll("[data-svc-open]")
+            .forEach(function (btn) {
+              btn.addEventListener("click", openSvcModal);
+            });
+          window.addEventListener("beforeprint", function () {
+            if (svcModal.open) svcModal.close();
+          });
+          if (
+            !isSvcDismissed() &&
+            !(window.matchMedia && window.matchMedia("print").matches)
+          ) {
+            setTimeout(openSvcModal, 420);
+          }
+        }
+
         document.addEventListener("keydown", function (e) {
+          if (svcModal && svcModal.open) return;
           if (e.key === "Escape") {
             if (rolePopup && !rolePopup.hidden) {
               closeRolePopup(true);
